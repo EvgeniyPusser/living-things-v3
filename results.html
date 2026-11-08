@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Living Things V3 — результаты экспериментов</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="locale.js"></script>
+  <script defer src="data/results.js"></script>
+  <script defer src="results-view.js"></script>
+</head>
+<body>
+<header>
+  <p class="eyebrow">LIVING THINGS / V3</p>
+  <h1>Когда сохранённый запас влияет на восстановление</h1>
+  <p>Восемь условий · 500 парных прогонов на условие</p>
+  <nav aria-label="Разделы проекта"><a href="index.html">Симулятор</a><a aria-current="page" href="results.html">Результаты и данные</a></nav>
+  <div class="preferences"><button type="button" id="language">English</button><button type="button" id="theme">Тёмная тема</button></div>
+</header>
+<main class="results">
+  <section class="panel" aria-labelledby="comparison-title">
+    <div class="results-heading">
+      <h2 id="comparison-title">Доля конструкций с выполненной функцией</h2>
+      <label>Шаг <select id="checkpoint"></select></label>
+    </div>
+    <p class="note">Второй удар происходит на шаге 3. Показан результат на выбранном шаге. Для обоих способов защиты используются одинаковые зёрна и одинаковая внешняя нагрузка в каждой паре.</p>
+    <div id="condition-chart" aria-live="polite"></div>
+  </section>
+  <section class="panel" aria-labelledby="sensitivity-title">
+    <h2 id="sensitivity-title">Проверка порядка ремонта</h2>
+    <p>При тех же трёх факторах обе политики сначала пробуют Y. В этом сравнении меняется только приоритет обхода.</p>
+    <div id="sensitivity-chart"></div>
+  </section>
+  <section class="panel" aria-labelledby="metric-title">
+    <h2 id="metric-title">Простой и потеря устойчивости</h2>
+    <p class="note">Простой — среднее число шагов без функции с 3-го по 12-й включительно. В каждой ячейке сначала указан результат при сохранённом общем запасе.</p>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Условие</th><th scope="col">Простой, шаги</th><th scope="col">Потери устойчивости из 500</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table></div>
+  </section>
+  <section class="panel" aria-labelledby="protocol-title">
+    <h2 id="protocol-title">Что меняется между условиями</h2>
+    <ul>
+      <li><strong>Обход Y.</strong> Второй способ ремонта использует отдельный комплект. Монтаж занимает два шага. Политика выбирает X, если его можно запустить, и Y, если X недоступен. После установки одного обхода второй автоматически не запускается.</li>
+      <li><strong>Нагрузка.</strong> После второго удара нагрузка один раз выбирается из диапазона 0,85–1,15 кН и остаётся постоянной до конца прогона.</li>
+      <li><strong>Пополнение.</strong> На шаге 5 приходят две единицы общего запаса. Если обход запускается сразу, он будет готов на шаге 7.</li>
+    </ul>
+    <p>Частоты условны на геометрии, политике, распределении нагрузки и правилах отказов этого стенда.</p>
+    <ul class="downloads">
+      <li><a href="data/baseline-trajectories.csv" download>Базовый опыт · все 9 000 записей по шагам</a></li>
+      <li><a href="data/factorial-trials.csv" download>Новый эксперимент · все 8 000 ветвей</a></li>
+      <li><a href="data/sensitivity-trials.csv" download>Проверка приоритета Y · все 1 000 ветвей</a></li>
+      <li><a href="data/overview.svg" download>График на шаге 8 · SVG</a></li>
+      <li><a href="experiments.json" download>Точные параметры прогонов</a></li>
+      <li><a href="output/pdf/living-things-v3-commentary.pdf">Научный комментарий к базовому опыту</a></li>
+      <li><a href="EXPERIMENTS.md" data-href-ru="EXPERIMENTS.md" data-href-en="EXPERIMENTS.en.md">Протокол, результаты и воспроизведение</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

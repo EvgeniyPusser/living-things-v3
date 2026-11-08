@@ -1,0 +1,22 @@
+{
+  "scenario": "rescue",
+  "policies": ["local", "shared"],
+  "firstSeed": 7,
+  "pairs": 500,
+  "impactTick": 3,
+  "checkpoints": [5, 8, 12],
+  "baseline": {
+    "load": 1,
+    "reserve": 2,
+    "stochastic": true,
+    "drop": 0.05,
+    "success": 0.8,
+    "adverse": 0.05
+  },
+  "factors": {
+    "alternative": true,
+    "postImpactLoad": [0.85, 1.15],
+    "refill": { "tick": 5, "amount": 2 }
+  },
+  "sensitivity": { "id": "all-factors-Y-first", "preferAlternative": true }
+}

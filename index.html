@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Living Things V3 — исследовательский стенд</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="locale.js"></script>
+  <script defer src="data/results.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <p class="eyebrow">LIVING THINGS / V3</p>
+  <h1>Несущая схема и варианты восстановления</h1>
+  <p>Плоский стенд · квазистатика · синтетические параметры</p>
+  <nav aria-label="Разделы проекта"><a aria-current="page" href="index.html">Симулятор</a><a href="results.html">Результаты и данные</a></nav>
+  <div class="preferences"><button type="button" id="language">English</button><button type="button" id="theme">Тёмная тема</button></div>
+</header>
+<main>
+  <section class="controls" aria-label="Параметры опыта">
+    <label>Опыт <select id="scenario"></select></label>
+    <label>Политика <select id="policy"></select></label>
+    <label>Нагрузка, кН <input id="load" type="number" min="0.1" max="2" step="0.05" value="1"></label>
+    <label>Общий запас <input id="reserve" type="number" min="0" max="8" step="1" value="2"></label>
+    <label>Зерно <input id="seed" type="number" min="0" max="1000000" step="1" value="7"></label>
+    <label class="check"><input id="stochastic" type="checkbox"> Случайные сбои</label>
+    <label class="check"><input id="miss" type="checkbox"> Пропустить пакет шага 1</label>
+    <label class="check"><input id="failMount" type="checkbox"> Отказ монтажа X</label>
+    <label class="check"><input id="openPort" type="checkbox"> Разрешить замену C в опыте с обходом</label>
+    <fieldset class="factor-controls">
+      <legend>Факторы опыта «Спасение и будущие варианты»</legend>
+      <label class="check"><input id="alternative" type="checkbox"> Обход Y</label>
+      <label class="check"><input id="uncertainLoad" type="checkbox"> Неопределённая нагрузка</label>
+      <label class="check"><input id="refill" type="checkbox"> Пополнение</label>
+      <label class="check"><input id="preferAlternative" type="checkbox"> Приоритет Y</label>
+    </fieldset>
+    <button id="reset">Новый прогон</button>
+  </section>
+  <section class="controls transport" aria-label="Управление траекторией">
+    <button id="play">Пуск</button><button id="step">Шаг по политике</button>
+    <label>Шаг <input id="time" type="range" min="0" max="0" value="0"><output id="tick">0</output></label>
+    <label>Ветка <select id="branch"></select></label>
+    <label>Вмешательство <select id="action"></select></label><button id="fork">Ответвить и выполнить</button>
+    <label>Ослабление компонента ξ <input id="damage" type="number" min="0.05" max="1" step="0.05" value="0.20"></label>
+    <button id="disturb">Ответвить и ослабить выбранный стержень</button>
+    <button id="compare">Две ветви спасения</button>
+  </section>
+  <div class="grid">
+    <section class="panel">
+      <h2>Карта объекта</h2>
+      <p id="status" class="status" aria-live="polite"></p>
+      <svg id="map" viewBox="0 0 600 310" role="group" aria-label="Карта стержней и центров"></svg>
+      <p class="note">Сплошная линия — установленный стержень, пунктир — склад или разрушение. Деформация показана с увеличением.</p>
+      <label>Компонент <select id="part"></select></label>
+      <dl id="passport"></dl>
+    </section>
+    <div class="stack">
+      <section class="panel">
+        <h2>Измерения и действия</h2>
+        <dl id="observations"></dl>
+        <ul id="events"></ul>
+      </section>
+      <section class="panel">
+        <h2>Достижимые варианты</h2>
+        <label>Горизонт <select id="horizon"><option>2</option><option selected>4</option><option>6</option></select></label>
+        <p class="note">Поиск по физическому состоянию, с успешными операциями или принудительным отказом X. Верхняя оценка доступности при ограниченных наблюдениях.</p>
+        <dl id="options"></dl>
+      </section>
+    </div>
+    <section class="panel wide">
+      <h2>Сравнение траекторий</h2>
+      <p class="note">Вертикальное перемещение по модулю, мм. Пунктир — предел функции 0,62 мм. Обрыв линии означает потерю устойчивой схемы.</p>
+      <svg id="plot" viewBox="0 0 720 216" role="img" aria-label="График перемещений по ветвям"></svg>
+      <div class="scroll"><table><thead><tr><th>Ветка</th><th>Шаг</th><th>Функция</th><th data-english="|uᵧ|, mm">|uᵧ|, мм</th><th>Запас, кН</th><th>Общий ресурс</th><th>Схема</th></tr></thead><tbody id="comparison"></tbody></table></div>
+    </section>
+    <section class="panel wide">
+      <h2>Случайные прогоны</h2>
+      <p class="note">500 реализаций на политику, шаги 0–8. Пропуск пакета 5%, успех операции 80%, отказ с побочным ущербом 5%.</p>
+      <button id="ensemble">Рассчитать частоты</button>
+      <div class="scroll"><table><thead><tr><th>Политика</th><th>Нарушение функции</th><th>Потеря устойчивости</th><th>Функция на шаге 8</th></tr></thead><tbody id="frequencies"></tbody></table></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

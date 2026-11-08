@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" width="960" height="590" role="img" aria-labelledby="title description">
+  <title id="title">Функция на шаге 8</title>
+  <desc id="description">500 парных прогонов на условие. Базовый опыт: 74,4% при сохранении запаса и 0,0% при расходе. Все три фактора с приоритетом Y: 76,8% и 76,8%.</desc>
+  <rect width="100%" height="100%" fill="#f7faf5"/>
+  <g fill="#173132" font-family="system-ui, sans-serif">
+    <text x="25" y="43" font-size="27" font-weight="700">Living Things V3 · функция на шаге 8</text>
+    <text x="25" y="73" font-size="15">500 парных прогонов на условие</text>
+    <rect x="440" y="61" width="14" height="12" rx="2" fill="#227a5b"/><text x="462" y="72" font-size="14">Запас сохранён</text>
+    <rect x="625" y="61" width="14" height="12" rx="2" fill="#9e4d25"/><text x="647" y="72" font-size="14">Запас израсходован</text>
+    <path d="M 365 110 V 555" stroke="#d9e4db"/><text x="365" y="103" text-anchor="middle" font-size="13">0%</text>
+<path d="M 478.75 110 V 555" stroke="#d9e4db"/><text x="478.75" y="103" text-anchor="middle" font-size="13">25%</text>
+<path d="M 592.5 110 V 555" stroke="#d9e4db"/><text x="592.5" y="103" text-anchor="middle" font-size="13">50%</text>
+<path d="M 706.25 110 V 555" stroke="#d9e4db"/><text x="706.25" y="103" text-anchor="middle" font-size="13">75%</text>
+<path d="M 820 110 V 555" stroke="#d9e4db"/><text x="820" y="103" text-anchor="middle" font-size="13">100%</text>
+    <text x="25" y="143" font-size="14">Базовый опыт</text>
+<rect x="365" y="127" width="338.52000000000004" height="11" rx="2" fill="#227a5b"/><text x="711.52" y="137" font-size="13">74,4%</text>
+<rect x="365" y="143" width="0" height="11" rx="2" fill="#9e4d25"/><text x="373" y="153" font-size="13">0,0%</text>
+<text x="25" y="189" font-size="14">Обход Y</text>
+<rect x="365" y="173" width="414.96" height="11" rx="2" fill="#227a5b"/><text x="787.96" y="183" font-size="13">91,2%</text>
+<rect x="365" y="189" width="354.9" height="11" rx="2" fill="#9e4d25"/><text x="727.9" y="199" font-size="13">78,0%</text>
+<text x="25" y="235" font-size="14">Неопределённая нагрузка</text>
+<rect x="365" y="219" width="229.32" height="11" rx="2" fill="#227a5b"/><text x="602.3199999999999" y="229" font-size="13">50,4%</text>
+<rect x="365" y="235" width="0" height="11" rx="2" fill="#9e4d25"/><text x="373" y="245" font-size="13">0,0%</text>
+<text x="25" y="281" font-size="14">Обход Y + Неопределённая нагрузка</text>
+<rect x="365" y="265" width="283.91999999999996" height="11" rx="2" fill="#227a5b"/><text x="656.92" y="275" font-size="13">62,4%</text>
+<rect x="365" y="281" width="303.94" height="11" rx="2" fill="#9e4d25"/><text x="676.94" y="291" font-size="13">66,8%</text>
+<text x="25" y="327" font-size="14">Пополнение</text>
+<rect x="365" y="311" width="386.75" height="11" rx="2" fill="#227a5b"/><text x="759.75" y="321" font-size="13">85,0%</text>
+<rect x="365" y="327" width="340.34" height="11" rx="2" fill="#9e4d25"/><text x="713.3399999999999" y="337" font-size="13">74,8%</text>
+<text x="25" y="373" font-size="14">Обход Y + Пополнение</text>
+<rect x="365" y="357" width="386.75" height="11" rx="2" fill="#227a5b"/><text x="759.75" y="367" font-size="13">85,0%</text>
+<rect x="365" y="373" width="416.78" height="11" rx="2" fill="#9e4d25"/><text x="789.78" y="383" font-size="13">91,6%</text>
+<text x="25" y="419" font-size="14">Неопределённая нагрузка + Пополнение</text>
+<rect x="365" y="403" width="269.36" height="11" rx="2" fill="#227a5b"/><text x="642.36" y="413" font-size="13">59,2%</text>
+<rect x="365" y="419" width="227.5" height="11" rx="2" fill="#9e4d25"/><text x="600.5" y="429" font-size="13">50,0%</text>
+<text x="25" y="465" font-size="14">Все три · приоритет X</text>
+<rect x="365" y="449" width="269.36" height="11" rx="2" fill="#227a5b"/><text x="642.36" y="459" font-size="13">59,2%</text>
+<rect x="365" y="465" width="349.44" height="11" rx="2" fill="#9e4d25"/><text x="722.44" y="475" font-size="13">76,8%</text>
+<text x="25" y="511" font-size="14">Все три · приоритет Y</text>
+<rect x="365" y="495" width="349.44" height="11" rx="2" fill="#227a5b"/><text x="722.44" y="505" font-size="13">76,8%</text>
+<rect x="365" y="511" width="349.44" height="11" rx="2" fill="#9e4d25"/><text x="722.44" y="521" font-size="13">76,8%</text>
+  </g>
+</svg>
